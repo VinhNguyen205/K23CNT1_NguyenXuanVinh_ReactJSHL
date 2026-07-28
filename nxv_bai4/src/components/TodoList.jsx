@@ -4,7 +4,7 @@ import "./TodoList.css";
 function TodoList() {
   const [todos, setTodos] = useState([]);
   const [input, setInput] = useState("");
-  const [dangSua, setDangSua] = useState(null); // id đang được sửa
+  const [dangSua, setDangSua] = useState(null); 
   const [inputSua, setInputSua] = useState("");
 
   const themCongViec = () => {

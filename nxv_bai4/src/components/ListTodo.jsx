@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './TodoList.css'   
 
 function ListTodo({ todos, setTodos }) {
   const [filterPriority, setFilterPriority] = useState('all')
