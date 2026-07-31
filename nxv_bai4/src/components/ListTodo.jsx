@@ -1,7 +1,11 @@
 import { useState } from 'react'
-import './TodoList.css'   
+import { useOutletContext } from 'react-router-dom'
+import './TodoList.css'
 
-function ListTodo({ todos, setTodos }) {
+function ListTodo() {
+  const { todos, setTodos } = useOutletContext()
+
+  const [tuKhoa, setTuKhoa] = useState('')
   const [filterPriority, setFilterPriority] = useState('all')
   const [editId, setEditId] = useState(null)
   const [editText, setEditText] = useState('')
@@ -35,11 +39,40 @@ function ListTodo({ todos, setTodos }) {
     setTodos(todos.map(t => (t.id === id ? { ...t, priority: newPriority } : t)))
   }
 
-  const todosHienThi =
-    filterPriority === 'all' ? todos : todos.filter(t => t.priority === filterPriority)
+  // Lọc theo từ khóa tìm kiếm trước, rồi lọc tiếp theo priority
+  let todosHienThi = todos.filter(t =>
+    t.text.toLowerCase().includes(tuKhoa.toLowerCase())
+  )
+  if (filterPriority !== 'all') {
+    todosHienThi = todosHienThi.filter(t => t.priority === filterPriority)
+  }
 
   return (
     <>
+    <div className="stats-row">
+  <div className="stat-card stat-total">
+    <span className="stat-number">{todos.length}</span>
+    <span className="stat-label">Tổng công việc</span>
+  </div>
+  <div className="stat-card stat-done">
+    <span className="stat-number">{todos.filter(t => t.done).length}</span>
+    <span className="stat-label">Đã hoàn thành</span>
+  </div>
+  <div className="stat-card stat-pending">
+    <span className="stat-number">{todos.filter(t => !t.done).length}</span>
+    <span className="stat-label">Còn lại</span>
+  </div>
+</div>
+      <div className="todo-input-row">
+        <label>Tìm công việc:</label>
+        <input
+          type="text"
+          value={tuKhoa}
+          onChange={(e) => setTuKhoa(e.target.value)}
+          placeholder="Nhập tên công việc cần tìm..."
+        />
+      </div>
+
       <div className="todo-filter-row">
         <label>Lọc theo mức độ ưu tiên:</label>
         <select value={filterPriority} onChange={(e) => setFilterPriority(e.target.value)}>
@@ -57,6 +90,7 @@ function ListTodo({ todos, setTodos }) {
             <th>Tên công việc</th>
             <th>Ưu tiên</th>
             <th>Danh mục</th>
+            <th>Hạn</th>
             <th>Hoàn thành</th>
             <th>Hành động</th>
           </tr>
@@ -64,7 +98,7 @@ function ListTodo({ todos, setTodos }) {
         <tbody>
           {todosHienThi.length === 0 ? (
             <tr>
-              <td colSpan={6} className="todo-empty">Không có công việc nào</td>
+              <td colSpan={6} className="todo-empty">Không tìm thấy công việc nào</td>
             </tr>
           ) : (
             todosHienThi.map((todo, index) => (
@@ -94,6 +128,7 @@ function ListTodo({ todos, setTodos }) {
                   </select>
                 </td>
                 <td>{todo.category}</td>
+                <td>{todo.dueDate || '—'}</td>
                 <td>
                   <input
                     type="checkbox"
