@@ -6,10 +6,10 @@ import ConfirmModal from "../components/ConfirmModal";
 import avatarMacDinh from "../assets/avatar-default.png";
 
 function EmployeeList() {
-  const { employees, xoaNhanVien, xoaNhieuNhanVien } = useEmployees();
 
-  const [tuKhoa, setTuKhoa] = useState("");
-  const [locPhongBan, setLocPhongBan] = useState("all");
+  const { employees, xoaNhanVien, xoaNhieuNhanVien, globalSearch, setGlobalSearch } = useEmployees();
+  const tuKhoa = globalSearch;
+  const setTuKhoa = setGlobalSearch;  const [locPhongBan, setLocPhongBan] = useState("all");
   const [locTrangThai, setLocTrangThai] = useState("all");
   const [locChucVu, setLocChucVu] = useState("all");
 
@@ -114,9 +114,6 @@ function EmployeeList() {
           <button className="btn btn-outline-success btn-sm" onClick={handleXuatCSV}>
             📤 Xuất Excel/CSV
           </button>
-          <Link to="/add" className="btn btn-primary btn-sm">
-            + Thêm nhân viên
-          </Link>
         </div>
       </div>
 

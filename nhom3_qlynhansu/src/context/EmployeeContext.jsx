@@ -3,7 +3,7 @@ import { sinhMaNV } from "../utils/helpers";
 
 const EmployeeContext = createContext();
 
-// Dữ liệu mẫu ban đầu (chỉ dùng nếu LocalStorage chưa có gì)
+// Dữ liệu mẫu
 const DU_LIEU_MAU = [
   {
     id: 1,
@@ -54,7 +54,7 @@ export function EmployeeProvider({ children }) {
     const data = JSON.parse(localStorage.getItem("employees"));
     return data && data.length > 0 ? data : DU_LIEU_MAU;
   });
-
+  const [globalSearch, setGlobalSearch] = useState("");
   const [toast, setToast] = useState(null); // { message, type }
 
   // Đồng bộ xuống LocalStorage mỗi khi danh sách thay đổi
@@ -88,25 +88,29 @@ export function EmployeeProvider({ children }) {
     setEmployees(employees.filter((nv) => nv.id !== id));
     hienToast(`Đã xóa nhân viên ${nv?.hoTen}`, "error");
   };
-const xoaNhieuNhanVien = (ids) => {
-  setEmployees(employees.filter((nv) => !ids.includes(nv.id)));
-  hienToast(`Đã xóa ${ids.length} nhân viên`, "error");
-}; 
+
+  const xoaNhieuNhanVien = (ids) => {
+    setEmployees(employees.filter((nv) => !ids.includes(nv.id)));
+    hienToast(`Đã xóa ${ids.length} nhân viên`, "error");
+  };
+
   const timTheoId = (id) => employees.find((nv) => nv.id === Number(id));
 
   return (
     <EmployeeContext.Provider
-  value={{
-    employees,
-    themNhanVien,
-    suaNhanVien,
-    xoaNhanVien,
-    xoaNhieuNhanVien,
-    timTheoId,
-    toast,
-    setToast,
-  }}
->
+      value={{
+        employees,
+        themNhanVien,
+        suaNhanVien,
+        xoaNhanVien,
+        xoaNhieuNhanVien,
+        timTheoId,
+        toast,
+        setToast,
+        globalSearch,
+        setGlobalSearch,
+      }}
+    >
       {children}
     </EmployeeContext.Provider>
   );
